@@ -1,0 +1,25 @@
+Phase 1: Prepare the Laptop (The Brain)
+Open Terminal/CMD: Go to your atlas_network_bot/brain folder.
+Install AI: pip install flask vosk ollama.
+Model Check: Ensure your unzipped Vosk folder is named model and sits right next to brain.py.
+Start Ollama: Run ollama serve in a separate window, then run ollama run llama3.2:1b.
+Run Brain: In your main terminal, run python brain.py. Write down the IP address it shows (e.g., 192.168.1.15).
+Phase 2: Prepare the Pi Zero (The Satellite)
+SSH into Pi: Go to cd ~/atlas_network_bot/satellite.
+Activate Venv: source venv/bin/activate.
+Install Wake Word: pip install pocketsphinx requests.
+Install Voice: sudo apt install espeak -y.
+Edit Script: Open nano satellite.py and paste the Wake Word code from my last message.
+Crucial: Update LAPTOP_IP = "YOUR_LAPTOP_IP".
+Set Mic: Run this once to ensure the mic is ready:
+echo 'pcm.!default { type hw card 1 } ctl.!default { type hw card 1 }' > ~/.asoundrc
+Phase 3: The Hands-Free Test
+Run on Pi: python satellite.py.
+Wait: It will say --- Assistant Active: Say 'Computer' ---.
+Trigger: Say "Computer" clearly.
+Listen: The screen will change to Listening for command....
+Command: Say "Tell me a joke" or "What is the weather?".
+Response: Your laptop will "think," and the Pi will speak the answer through eSpeak.
+If it doesn't hear "Computer":
+Sensitivity: In the code, change 1e-20 to 1e-10 (more sensitive) if it ignores you.
+Volume: Run alsamixer, press F6, and make sure Capture is at 100%.
